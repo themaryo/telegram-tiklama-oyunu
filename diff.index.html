@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Tıklama Oyunu</title>
+  <style>
+    body { text-align: center; font-family: Arial; margin-top: 50px; }
+    button { font-size: 28px; padding: 25px 50px; cursor: pointer; border-radius: 15px; background: linear-gradient(45deg, #ff6f61, #ffcc33); border: none; color: white; }
+    h1 { font-size: 36px; }
+  </style>
+</head>
+<body>
+  <h1>💥 TIKLA VE PUAN KAZAN 💥</h1>
+  <p>Puanın: <span id="score">0</span></p>
+  <button onclick="addScore()">Tıkla!</button>
+
+  <script>
+    let score = 0;
+    function addScore() {
+      score++;
+      document.getElementById("score").innerText = score;
+
+      // Seviye sistemi
+      let level = Math.floor(score / 10) + 1;
+      document.title = `Seviye: ${level}`;
+
+      // Telegram bot ile veri paylaşmak istersen:
+      // Telegram.WebApp.sendData(JSON.stringify({score: score, level: level}));
+    }
+  </script>
+</body>
+</html>
